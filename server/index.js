@@ -9,6 +9,10 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+if (!process.env.HEALTH_PASSWORD) {
+    throw new Error('HEALTH_PASSWORD environment variable must be set before starting the server.');
+}
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
