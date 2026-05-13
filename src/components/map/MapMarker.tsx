@@ -97,7 +97,12 @@ export function MapMarker({ user, isCurrentUser, distance }: MapMarkerProps) {
   );
 }
 
-// Function to create HTML element for Mapbox
+const escapeHtml = (str: string): string => {
+  const div = document.createElement('div');
+  div.appendChild(document.createTextNode(str));
+  return div.innerHTML;
+};
+
 // Function to create HTML element for Mapbox
 export function createMarkerElement(user: UserLocation, isCurrentUser: boolean, distance?: string): HTMLDivElement {
   const color = getColorFromValue(user.color);
@@ -149,9 +154,9 @@ export function createMarkerElement(user: UserLocation, isCurrentUser: boolean, 
     
     <!-- Name and Distance Label (Absolute, hanging below) -->
     <div style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 4px; white-space: nowrap; pointer-events: none; z-index: 10;">
-      <span style="background: rgba(255,255,255,0.95); backdrop-filter: blur(4px); border-radius: 9999px; padding: 4px 12px; font-size: 13px; font-weight: 600; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.15); border: 1px solid rgba(0,0,0,0.08);">${user.name}</span>
+      <span style="background: rgba(255,255,255,0.95); backdrop-filter: blur(4px); border-radius: 9999px; padding: 4px 12px; font-size: 13px; font-weight: 600; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.15); border: 1px solid rgba(0,0,0,0.08);">${escapeHtml(user.name)}</span>
       ${distance ? `
-        <span style="background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); border-radius: 9999px; padding: 2px 8px; font-size: 11px; font-weight: 700; color: white;">${distance}</span>
+        <span style="background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); border-radius: 9999px; padding: 2px 8px; font-size: 11px; font-weight: 700; color: white;">${escapeHtml(distance)}</span>
       ` : ''}
     </div>
   `;
