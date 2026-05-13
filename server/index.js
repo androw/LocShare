@@ -191,6 +191,12 @@ app.get('/health', healthAuth, (req, res) => {
             return \`\${h}h \${m}m \${s}s\`;
         };
 
+        const escapeHtml = (str) => {
+            const div = document.createElement('div');
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        };
+
         const updateStats = async () => {
             try {
                 const res = await fetch('/health/api');
@@ -208,7 +214,7 @@ app.get('/health', healthAuth, (req, res) => {
                 logsContainer.innerHTML = data.events.map(event => \`
                     <div class="flex gap-3 text-slate-400 border-b border-white/5 py-1">
                         <span class="text-slate-600 shrink-0">\${new Date(event.timestamp).toLocaleTimeString()}</span>
-                        <span class="\${event.message.includes('joined') ? 'text-blue-400' : event.message.includes('created') ? 'text-emerald-400' : event.message.includes('closed') ? 'text-rose-400' : 'text-slate-300'}">\${event.message}</span>
+                        <span class="\${event.message.includes('joined') ? 'text-blue-400' : event.message.includes('created') ? 'text-emerald-400' : event.message.includes('closed') ? 'text-rose-400' : 'text-slate-300'}">\${escapeHtml(event.message)}</span>
                     </div>
                 \`).join('');
                 
